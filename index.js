@@ -1,12 +1,16 @@
 function heidiDecoder(hex) {
-    var str = '';
-    var shift = parseInt(hex.substr(-1));
-    hex = hex.substr(0, hex.length - 1);
-
-    if (document.getElementById('input').value == "" ){
-        alert("Please enter a password")
+    if (hex === '') {
+        alert('Please enter a password');
         return;
     }
-    for (var i = 0; i < hex.length; i += 2) str += String.fromCharCode(parseInt(hex.substr(i, 2), 16) - shift);
-    document.getElementById("output").innerHTML = "Decoded password: " + str;
+
+    const shift = parseInt(hex.slice(-1), 10);
+    const body = hex.slice(0, -1);
+    let decoded = '';
+
+    for (let i = 0; i < body.length; i += 2) {
+        decoded += String.fromCharCode(parseInt(body.slice(i, i + 2), 16) - shift);
+    }
+
+    document.getElementById('output').textContent = 'Decoded password: ' + decoded;
 }
